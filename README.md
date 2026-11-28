@@ -19,17 +19,18 @@ GitHub: https://github.com/byJoey/yx-auto
 
 | 来源 | 更新频率 | 说明 |
 | --- | --- | --- |
-| [LancelotRar/best-cf-ips](https://github.com/LancelotRar/best-cf-ips) | 每日扫描 | 实测高速扫描结果 top50，多数条目可跑到 78–127 Mbps |
-| 实测高速（内置静态） | 随版本更新 | 2026-11-25 端到端实测的 IPv4 快照，按吞吐与延迟排序，均 ≥78 Mbps |
-| 实测高速v6（内置静态） | 随版本更新 | 同日实测的 IPv6 快照，均 ≥116 Mbps |
+| [ahang39/router](https://github.com/ahang39/router) | 每日 | 上海电信线路优选，按电信运营商归类，最多 10 条 |
+| [ymyuuu/IPDB](https://github.com/ymyuuu/IPDB) | 每日多次 | BestCF v4/v6，每个版本最多 10 条 |
+| [joname1/BestCFip](https://github.com/joname1/BestCFip) | 每日多次 | v4/v6，每个版本最多 15 条 |
+| [LancelotRar/best-cf-ips](https://github.com/LancelotRar/best-cf-ips) | 每日扫描 | top50 中取 10 条 |
 
-> 2026-11-25 用 10MB 单线程和洛杉矶源站做了端到端复测后调整：512KB 短测会受 TCP 慢启动影响严重低估带宽。上海电信、IPDB（v4/v6）、BestCFip（v4/v6）、三网优选（cfipv4db）的条目实测普遍达不到 50 Mbps，已移除。高速条目集中在少数网段，保留的静态列表按端到端表现排序，前几条同时兼顾高吞吐和较低延迟；若后续实测变慢可直接删除或更新。
+> 2026-11-28 起不再内置固定的实测高速快照，默认节点全部来自每日更新的动态源。此前用 10MB 单线程对洛杉矶源站复测时，上海电信、IPDB、BestCFip 的部分条目低于 50 Mbps；速度会随日期、运营商和线路变化，某天实测偏慢时可临时用 `piu` 传入自定义来源。
 
 传入 `piu` 后使用自定义来源，支持多个 URL（每行一个或英文逗号分隔）与直接粘贴的 `IP:端口#备注`；所有来源合并后按 IP+端口去重，重名节点自动加序号。`egi=no` 时不添加自定义来源。
 
 内置优选域名已清理为 8 个实测仍解析到 Cloudflare 的域名。
 
-节点名统一为「来源/运营商 + 两位序号」，例如 `上海电信01`、`联通03`、`IPDB05`，不再携带源列表里的速度、延迟等原始备注。
+节点名统一为「来源/运营商 + 两位序号」，例如 `上海电信01`、`IPDB01`、`BestCFip01`、`Lancelot01`，不再携带源列表里的速度、延迟等原始备注。
 
 ## 部署
 
